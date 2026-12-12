@@ -35,6 +35,9 @@ export const TEE_DESIGNS = [
     name: "Team Crest T-Shirt",
     // The chart in data/sizes.js that the "Size guide" button opens.
     sizeGuide: "tee",
+    // Set 2026-12-12: the white and jet black t-shirts are under initial trial.
+    // Shop.jsx prints T.merch.teeTrialNote on the card while this is true.
+    trial: true,
     blurb: {
       en: "The full crest across the back, set between SUBMITOLOGY and BJJ TEAM, with the small crest on the chest. Plain enough to wear anywhere.",
       fr: "Le blason complet dans le dos, entre SUBMITOLOGY et BJJ TEAM, avec le petit blason sur la poitrine. Assez sobre pour se porter partout.",

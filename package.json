@@ -17,6 +17,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "dev:shop": "VITE_SHOP_PROTOTYPE=mock vite",
+    "build:shop": "VITE_SHOP_PROTOTYPE=mock vite build",
     "test": "vitest run",
     "test:watch": "vitest"
   },
