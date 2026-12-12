@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { T, t } from "../i18n";
 import { RASHGUARDS, RASHGUARD_FITS, RASHGUARD_DESIGN, rashguardImage } from "../data/rashguards";
 import { SHORTS, shortsImage } from "../data/shorts";
@@ -13,21 +13,6 @@ import {
 } from "../data/tshirts";
 import SizeGuideDialog from "../components/SizeGuideDialog";
 import { BUSINESS } from "../data/legal";
-
-/* ── Shop prototype switch ──────────────────────────────────────────────────
-   A size picker and cart against Shopify's demo store, on only under
-   `npm run dev:shop` / `npm run build:shop`. In the public build the condition
-   is false when the site is compiled, so none of src/commerce/ is included. */
-const PROTOTYPE = import.meta.env.VITE_SHOP_PROTOTYPE === "mock";
-const Notice = PROTOTYPE
-  ? lazy(() => import("../commerce/ShopPrototype").then((m) => ({ default: m.Notice })))
-  : null;
-const BuyBox = PROTOTYPE
-  ? lazy(() => import("../commerce/ShopPrototype").then((m) => ({ default: m.BuyBox })))
-  : null;
-const CartDock = PROTOTYPE
-  ? lazy(() => import("../commerce/ShopPrototype").then((m) => ({ default: m.CartDock })))
-  : null;
 
 /** The "Size guide" button on a card. A garment gets one when its entry in
  *  the data file names a chart (`sizeGuide`), so adding a chart to another
@@ -123,12 +108,6 @@ export default function Shop({ lang }) {
 
   return (
     <div>
-      {PROTOTYPE && (
-        <Suspense fallback={null}>
-          <Notice lang={lang} />
-          <CartDock lang={lang} />
-        </Suspense>
-      )}
       <div className="page-header">
         <div className="eyebrow eyebrow--accent">{t(T.merch.pageTag, lang)}</div>
         <h1 className="page-title">{t(T.merch.pageTitle, lang)}</h1>
@@ -224,12 +203,6 @@ export default function Shop({ lang }) {
                   <span className="tee__caption">{t(T.merch.priceLbl, lang)}</span>
                   <span className="tee__price">{rg.price} SGD</span>
                 </div>
-
-                {PROTOTYPE && (
-                  <Suspense fallback={null}>
-                    <BuyBox lang={lang} garmentId={rg.id} name={`${RASHGUARD_DESIGN} — ${t(T.merch[rg.cutKey], lang)}`} />
-                  </Suspense>
-                )}
               </div>
             </article>
           ))}
