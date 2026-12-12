@@ -40,6 +40,18 @@ export function formatDate(iso, lang, dateStyle = "medium") {
 
 export const UPDATES = [
   {
+    id: "2026-12-12-tee-trial",
+    date: "2026-12-12",
+    kind: "range",
+    image: SHOP + "crest-team-white.jpg",
+    title: { en: "The Team Crest t-shirt: initial trial and fabric weight", fr: "T-shirt Team Crest : premier essai et grammage", ja: "Team Crest Tシャツ：初期試用と生地の厚さ", pt: "Camiseta Team Crest: teste inicial e gramatura", ro: "Tricoul Team Crest: testare inițială și gramajul materialului" },
+    items: [
+      { en: "The white and jet black Team Crest t-shirts are now under initial trial. The dark blue t-shirt and the tank top are not part of it", fr: "Les t-shirts Team Crest blancs et noir intense sont désormais en premier essai. Le t-shirt bleu foncé et le débardeur n'en font pas partie", ja: "Team Crest Tシャツのホワイトとジェットブラックが初期試用に入りました。ダークブルーのTシャツとタンクトップは対象外です", pt: "As camisetas Team Crest branca e preta estão agora em fase inicial de testes. A camiseta azul-escura e a regata não fazem parte dele", ro: "Tricourile Team Crest alb și negru intens sunt acum în testare inițială. Tricoul albastru închis și maioul nu fac parte din ea" },
+      { en: "The cotton for the t-shirt and tank top is listed as 190 GSM, in place of 200 GSM", fr: "Le coton du t-shirt et du débardeur est désormais indiqué à 190 g/m², au lieu de 200 g/m²", ja: "Tシャツとタンクトップのコットンの表記を、200g/m²から190g/m²に改めました", pt: "O algodão da camiseta e da regata passa a ser indicado como 190 g/m², em vez de 200 g/m²", ro: "Bumbacul pentru tricou și maiou este acum indicat la 190 g/m², în loc de 200 g/m²" },
+      { en: "Nothing is for sale yet", fr: "Rien n'est encore en vente", ja: "まだ何も販売していません", pt: "Nada está à venda ainda", ro: "Nimic nu este încă de vânzare" },
+    ],
+  },
+  {
     id: "2026-11-14-motion",
     date: "2026-11-14",
     kind: "site",

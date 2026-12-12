@@ -411,6 +411,12 @@ export default function Shop({ lang }) {
                 <div className="tee__body">
                   <h3 className="tee__name">{design.name}</h3>
                   <p className="tee__blurb">{t(design.blurb, lang)}</p>
+                  {design.trial && (
+                    <p className="tee__note">
+                      <span className="dot" aria-hidden="true" />
+                      {t(T.merch.teeTrialNote, lang)}
+                    </p>
+                  )}
                   <div className="tee__meta">
                     <p className="tee__caption">{t(T.merch.frontBack, lang)}</p>
                     {design.sizeGuide && (
