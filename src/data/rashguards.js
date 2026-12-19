@@ -11,7 +11,7 @@
 // entries would drift apart.
 //
 // Prices are ranges in SGD and differ by cut, which is why they live per-item
-// here rather than as one string like the tees' 30–50.
+// here rather than as one string like the tees' price band.
 
 /** Design name stays in English, same reasoning as TEE_DESIGNS: it is a brand
  *  name, and translating it would make the collection harder to talk about.

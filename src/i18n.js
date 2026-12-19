@@ -244,7 +244,8 @@ export const T = {
     fabricVal:    { en: "Premium quality 190GSM cotton, 100% natural", fr: "Coton 190 g/m² de qualité premium, 100 % naturel", ja: "プレミアム品質 190g/m² コットン（100%天然）", pt: "Algodão 190 g/m² de qualidade premium, 100% natural", ro: "Bumbac de 190 g/m² de calitate premium, 100% natural" },
     rangeLbl:     { en: "Collection", fr: "Collection", ja: "コレクション", pt: "Coleção", ro: "Colecție" },
     rangeVal:     { en: "One design · one cut · two colourways", fr: "Un design · une coupe · deux coloris", ja: "1デザイン · 1タイプ · 2カラー", pt: "Um design · um corte · duas cores", ro: "Un model · o croială · două culori" },
-    teePrice:     { en: "30 – 50 SGD", fr: "30 – 50 SGD", ja: "30 – 50 SGD", pt: "30 – 50 SGD", ro: "30 – 50 SGD" },
+    // 56 – 60 SGD from 2026-12-19 (was 30 – 50), the owner's figure for the first samples.
+    teePrice:     { en: "56 – 60 SGD", fr: "56 – 60 SGD", ja: "56 – 60 SGD", pt: "56 – 60 SGD", ro: "56 – 60 SGD" },
     availLbl:     { en: "Availability", fr: "Disponibilité", ja: "発売時期", pt: "Disponibilidade", ro: "Disponibilitate" },
     availVal:     { en: "Expected Q1 2027", fr: "Prévu T1 2027", ja: "2027年第1四半期予定", pt: "Previsto para o T1 2027", ro: "Estimat T1 2027" },
     // Under the t-shirt card since 2026-12-12; reworded 2026-12-19 for the first samples.

@@ -69,9 +69,9 @@ test("a Size guide button opens that garment's chart, and Escape closes it", () 
   const dialog = screen.getByRole("dialog");
   expect(dialog.getAttribute("aria-modal")).toBe("true");
   expect(within(dialog).getByRole("heading", { name: "Team Crest T-Shirt" })).toBeTruthy();
-  // Header row plus the t-shirt's nine sizes, XS to 5XL.
-  expect(within(dialog).getAllByRole("row").length).toBe(10);
-  expect(within(dialog).getByRole("row", { name: /^5XL 83 68$/ })).toBeTruthy();
+  // Header row plus the t-shirt's six sizes, S to 3XL.
+  expect(within(dialog).getAllByRole("row").length).toBe(7);
+  expect(within(dialog).getByRole("row", { name: /^3XL 83 68$/ })).toBeTruthy();
   // Focus has moved into the dialog.
   expect(dialog.contains(document.activeElement)).toBe(true);
 

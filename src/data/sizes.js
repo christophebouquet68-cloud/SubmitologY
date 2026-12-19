@@ -68,19 +68,20 @@ export const SIZE_GUIDES = {
     ],
   },
 
+  /** Replaced 2026-12-19 with the size sheet for the first samples (the white
+   *  and jet black t-shirts): S to 3XL, measured flat. The sheet's "Width" is
+   *  the flat width across the chest, so it sits in `halfChest`. The earlier
+   *  XS to 5XL chart is in git history; the tank top keeps its own chart. */
   tee: {
     type: "top",
     diagram: "short-sleeve",
     rows: [
-      { size: "XS",  length: 64, halfChest: 44 },
-      { size: "S",   length: 67, halfChest: 47 },
-      { size: "M",   length: 70, halfChest: 50 },
-      { size: "L",   length: 73, halfChest: 53 },
-      { size: "XL",  length: 75, halfChest: 56 },
-      { size: "2XL", length: 77, halfChest: 59 },
-      { size: "3XL", length: 79, halfChest: 62 },
-      { size: "4XL", length: 81, halfChest: 65 },
-      { size: "5XL", length: 83, halfChest: 68 },
+      { size: "S",   length: 64, halfChest: 48 },
+      { size: "M",   length: 68, halfChest: 52 },
+      { size: "L",   length: 73, halfChest: 55 },
+      { size: "XL",  length: 76, halfChest: 58 },
+      { size: "2XL", length: 81, halfChest: 63 },
+      { size: "3XL", length: 83, halfChest: 68 },
     ],
   },
 
