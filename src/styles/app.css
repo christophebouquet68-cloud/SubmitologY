@@ -998,6 +998,17 @@ a { color: var(--accent-soft); }
 }
 .tee__img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
+/* The first t-shirt samples are 1280 × 720 photographs of the shirt on a model,
+   front and back side by side. 7/5 would crop into the sleeves, so these get
+   their own 16:9 box (same idea as the gi's). */
+.tee__media--photo { aspect-ratio: 16 / 9; }
+
+/* Fabric and quality block under the t-shirt spec strip. */
+.tee-quality { margin-top: 1.5rem; max-width: 46rem; }
+.tee-quality__title { margin: 0 0 0.5rem; font-size: 1.0625rem; }
+.tee-quality__intro { margin: 0 0 0.75rem; color: var(--text); line-height: 1.6; }
+.tee-quality__list { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.25rem; color: var(--text); }
+
 /* The gi's photograph shows three views — front, side and back — side by
    side, wider than the tee/rashguard renders' two-up 7:5 plate. Reusing 7/5
    here would make object-fit: cover crop into the sleeves on every colourway;

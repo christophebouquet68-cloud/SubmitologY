@@ -7,8 +7,8 @@ import { BELT_NAME, BELT_PRICE, BELT_BLURB, beltImage } from "../data/belt";
 import { REVIEWS } from "../data/reviews";
 import {
   DEFAULT_COLOURWAY,
-  TEE_COLOURWAYS,
-  TEE_DESIGNS,
+  VISIBLE_TEE_COLOURWAYS,
+  VISIBLE_TEE_DESIGNS,
   teeImage,
 } from "../data/tshirts";
 import SizeGuideDialog from "../components/SizeGuideDialog";
@@ -80,8 +80,8 @@ export default function Shop({ lang }) {
      it never competes with the images actually being looked at. */
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      for (const design of TEE_DESIGNS) {
-        for (const colour of TEE_COLOURWAYS) {
+      for (const design of VISIBLE_TEE_DESIGNS) {
+        for (const colour of VISIBLE_TEE_COLOURWAYS) {
           if (colour.id === DEFAULT_COLOURWAY) continue;
           const img = new Image();
           img.src = teeImage(design.id, colour.id);
@@ -371,7 +371,7 @@ export default function Shop({ lang }) {
             {t(T.merch.colourLbl, lang)}
           </span>
           <div className="pill-row" role="group" aria-labelledby="colourway-label">
-            {TEE_COLOURWAYS.map((c) => (
+            {VISIBLE_TEE_COLOURWAYS.map((c) => (
               <button
                 key={c.id}
                 type="button"
@@ -388,11 +388,11 @@ export default function Shop({ lang }) {
         </div>
 
         <div className="tee-grid">
-          {TEE_DESIGNS.map((design) => {
+          {VISIBLE_TEE_DESIGNS.map((design) => {
             const active = colourOf(design.id);
             return (
               <article className="card tee" key={design.id}>
-                <div className="tee__media">
+                <div className="tee__media tee__media--photo">
                   <img
                     className="tee__img"
                     src={teeImage(design.id, active)}
@@ -400,8 +400,8 @@ export default function Shop({ lang }) {
                        ends its own sentences with 。 and a Latin period read
                        as a stray character between the two. */
                     alt={`${design.name} — ${colourName(active)} · ${t(T.merch.frontBack, lang)}`}
-                    width="1200"
-                    height="857"
+                    width="1280"
+                    height="720"
                     loading="lazy"
                     decoding="async"
                   />
@@ -435,7 +435,7 @@ export default function Shop({ lang }) {
                         and this row doesn't implement. */}
                     <div className="swatches" role="group"
                          aria-label={`${t(T.merch.colourLbl, lang)} — ${design.name}`}>
-                      {TEE_COLOURWAYS.map((c) => (
+                      {VISIBLE_TEE_COLOURWAYS.map((c) => (
                         <button
                           key={c.id}
                           type="button"
@@ -477,6 +477,18 @@ export default function Shop({ lang }) {
             <dd className="spec-strip__val">{t(T.merch.availVal, lang)}</dd>
           </div>
         </dl>
+
+        {/* The maker's description of the fabric, added 2026-12-19 with the
+            first samples. Plain list, no claims beyond what the maker states. */}
+        <div className="tee-quality">
+          <h3 className="tee-quality__title">{t(T.merch.teeQualityTitle, lang)}</h3>
+          <p className="tee-quality__intro">{t(T.merch.teeQualityIntro, lang)}</p>
+          <ul className="tee-quality__list">
+            {T.merch.teeQualityList.map((item, i) => (
+              <li key={i}>{t(item, lang)}</li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       {/* ── Gi ───────────────────────────────────────────────────────────

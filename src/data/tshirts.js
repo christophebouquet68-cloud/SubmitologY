@@ -21,6 +21,17 @@
 // below — a commented-out product is one stray keystroke from being back on
 // the page — they are in git history, with their images, if the designs return.
 //
+// Hidden for now, 2026-12-19. The first real samples (white and jet black
+// crew-neck t-shirts) arrived and the shop shows only those. The dark blue
+// colourway and the tank top stay in the data, with their images, flagged
+// `hidden: true`; Shop.jsx reads VISIBLE_TEE_DESIGNS / VISIBLE_TEE_COLOURWAYS,
+// so deleting the flag brings either back with no other change. They are
+// flagged rather than commented out so the data stays valid and testable.
+//
+// The white and black images are now the photographic samples on a model
+// (1280 × 720, front and back side by side), not the 1200 × 857 mockups.
+// Shop.jsx gives the tee card a 16:9 media box to match.
+//
 // The tank top's dark blue and jet black images are a step further from a
 // photograph than the rest: only a white mockup exists, and the other two are
 // recolours of it (tools/tank-colourways.py). Replace them when real mockups
@@ -56,6 +67,8 @@ export const TEE_DESIGNS = [
     // so it reads them from the same strings the tee does.
     id: "crest-team-tank",
     name: "Team Crest Tank Top",
+    // Not on the page for now — see the note at the top of this file.
+    hidden: true,
     // Its own chart: the tank shares the tee's price and fabric, not its cut.
     sizeGuide: "tank",
     blurb: {
@@ -72,9 +85,14 @@ export const TEE_DESIGNS = [
  *  choice is legible before the image loads. It is not a spec value. */
 export const TEE_COLOURWAYS = [
   { id: "white", swatch: "#f1eee6" },
-  { id: "navy",  swatch: "#1d2b45" },
+  // Not on the page for now — see the note at the top of this file.
+  { id: "navy",  swatch: "#1d2b45", hidden: true },
   { id: "black", swatch: "#15141a" },
 ];
+
+/** What the shop actually shows. Shop.jsx and the tests read these. */
+export const VISIBLE_TEE_DESIGNS = TEE_DESIGNS.filter((d) => !d.hidden);
+export const VISIBLE_TEE_COLOURWAYS = TEE_COLOURWAYS.filter((c) => !c.hidden);
 
 export const DEFAULT_COLOURWAY = "white";
 

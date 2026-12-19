@@ -40,6 +40,19 @@ export function formatDate(iso, lang, dateStyle = "medium") {
 
 export const UPDATES = [
   {
+    id: "2026-12-19-tee-samples",
+    date: "2026-12-19",
+    kind: "range",
+    image: SHOP + "crest-team-black.jpg",
+    title: { en: "First t-shirt samples in trial: white and jet black", fr: "Premiers échantillons de t-shirts en essai : blanc et noir intense", ja: "Tシャツの最初のサンプルを試用中：ホワイトとジェットブラック", pt: "Primeiras amostras de camisetas em teste: branca e preta", ro: "Primele mostre de tricouri sunt în testare: alb și negru intens" },
+    items: [
+      { en: "The first samples of the Team Crest t-shirt have arrived and are in trial now. The white and jet black crew-neck t-shirts are the only ones shown for the time being", fr: "Les premiers échantillons du t-shirt Team Crest sont arrivés et sont en essai actuellement. Les t-shirts col rond blanc et noir intense sont les seuls présentés pour le moment", ja: "Team Crest Tシャツの最初のサンプルが届き、現在試用中です。当面は、ホワイトとジェットブラックのクルーネックTシャツのみを掲載しています", pt: "As primeiras amostras da camiseta Team Crest chegaram e estão em teste agora. As camisetas gola redonda branca e preta são as únicas exibidas por enquanto", ro: "Primele mostre ale tricoului Team Crest au sosit și sunt acum în testare. Tricourile cu guler rotund alb și negru intens sunt singurele afișate deocamdată" },
+      { en: "The pictures are now of the samples on a male model, front and back. They replace the earlier mockups. They are renders of the samples, not photographs taken of the garments, and the t-shirts are not for sale yet", fr: "Les images montrent désormais les échantillons portés par un modèle masculin, de face et de dos. Elles remplacent les maquettes précédentes. Ce sont des rendus des échantillons, et non des photographies des vêtements, et les t-shirts ne sont pas encore en vente", ja: "写真は、男性モデルが着用した前面・背面のサンプル画像に差し替えました。以前のモックアップに代わるものです。サンプルをもとにした合成画像で、実物を撮影した写真ではありません。Tシャツはまだ販売していません", pt: "As imagens agora mostram as amostras em um modelo masculino, frente e costas, e substituem os mockups anteriores. São renderizações das amostras, não fotografias das peças, e as camisetas ainda não estão à venda", ro: "Imaginile arată acum mostrele pe un model masculin, față și spate, și le înlocuiesc pe cele de dinainte. Sunt randări ale mostrelor, nu fotografii ale articolelor, iar tricourile încă nu sunt de vânzare" },
+      { en: "The dark blue t-shirt and the tank top are hidden for now. They are not part of this trial and will return when they are ready", fr: "Le t-shirt bleu foncé et le débardeur sont masqués pour le moment. Ils ne font pas partie de cet essai et reviendront quand ils seront prêts", ja: "ダークブルーのTシャツとタンクトップは、当面の間、非表示にしています。今回の試用の対象外で、準備ができ次第、再び掲載します", pt: "A camiseta azul-escura e a regata estão ocultas por enquanto. Não fazem parte deste teste e voltam quando estiverem prontas", ro: "Tricoul albastru închis și maioul sunt ascunse deocamdată. Nu fac parte din această testare și vor reveni când vor fi gata" },
+      { en: "The t-shirt page now describes the fabric: 100% cotton, 190 g/m², tubular, double stitch on the neck, tape from shoulder to shoulder, made from semi-combed yarn", fr: "La page du t-shirt décrit désormais la matière : 100 % coton, 190 g/m², tubulaire, double couture sur l'encolure, ruban de renfort d'épaule à épaule, fil semi-peigné", ja: "Tシャツのページに素材の説明を追加しました：綿100%、190g/m²、丸胴（チューブラー）、首まわりはダブルステッチ、肩から肩までテープ補強、セミコーマ糸使用", pt: "A página da camiseta agora descreve o tecido: 100% algodão, 190 g/m², tubular, costura dupla na gola, fita de reforço de ombro a ombro, fio semipenteado", ro: "Pagina tricoului descrie acum materialul: 100% bumbac, 190 g/m², tubular, cusătură dublă la gât, bandă de întărire de la un umăr la celălalt, din fir semi-pieptănat" },
+    ],
+  },
+  {
     id: "2026-12-12-tee-trial",
     date: "2026-12-12",
     kind: "range",

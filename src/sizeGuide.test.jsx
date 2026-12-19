@@ -56,21 +56,22 @@ test("no chart is open on the page until a Size guide button is pressed", () => 
   expect(screen.queryByRole("table")).toBeNull();
   // One button per garment with a chart that is on show; the gi and the belt
   // have none, and the rashguard section shows one fit (two cards) at a time.
-  expect(screen.getAllByRole("button", { name: /^Size guide — / }).length).toBe(6);
+  // The tank top is hidden for now (hidden: true in data/tshirts.js).
+  expect(screen.getAllByRole("button", { name: /^Size guide — / }).length).toBe(5);
 });
 
 test("a Size guide button opens that garment's chart, and Escape closes it", () => {
   render(<Shop lang="en" />);
-  const button = screen.getByRole("button", { name: "Size guide — Team Crest Tank Top" });
+  const button = screen.getByRole("button", { name: "Size guide — Team Crest T-Shirt" });
   button.focus();
   fireEvent.click(button);
 
   const dialog = screen.getByRole("dialog");
   expect(dialog.getAttribute("aria-modal")).toBe("true");
-  expect(within(dialog).getByRole("heading", { name: "Team Crest Tank Top" })).toBeTruthy();
-  // Header row plus the tank top's nine sizes, XS to 5XL.
+  expect(within(dialog).getByRole("heading", { name: "Team Crest T-Shirt" })).toBeTruthy();
+  // Header row plus the t-shirt's nine sizes, XS to 5XL.
   expect(within(dialog).getAllByRole("row").length).toBe(10);
-  expect(within(dialog).getByRole("row", { name: /^5XL 88 71$/ })).toBeTruthy();
+  expect(within(dialog).getByRole("row", { name: /^5XL 83 68$/ })).toBeTruthy();
   // Focus has moved into the dialog.
   expect(dialog.contains(document.activeElement)).toBe(true);
 
@@ -177,7 +178,7 @@ test("each shorts' size guide has a Men / Women switch that opens on the men's c
 
 test("garments with their own card per fit, or one chart only, show no switch in the dialog", () => {
   render(<Shop lang="en" />);
-  fireEvent.click(screen.getByRole("button", { name: "Size guide — Team Crest Tank Top" }));
+  fireEvent.click(screen.getByRole("button", { name: "Size guide — Team Crest T-Shirt" }));
   expect(within(screen.getByRole("dialog")).queryByRole("button", { name: "Women" })).toBeNull();
 });
 
