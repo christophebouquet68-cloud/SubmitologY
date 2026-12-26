@@ -76,7 +76,7 @@ export default function WhatsNewStory({ lang, slug, navigate }) {
             </video>
             <div className="story-video__text">
               <p>{t(s.video.lead || T.whatsNew.videoLead, lang)}</p>
-              <p className="page-sub--note">{t(T.whatsNew.videoSound, lang)} {!s.video.lead && t(T.whatsNew.videoFaces, lang)}</p>
+              <p className="page-sub--note">{t(s.video.sound || T.whatsNew.videoSound, lang)} {!s.video.lead && t(T.whatsNew.videoFaces, lang)}</p>
             </div>
           </div>
         </section>
