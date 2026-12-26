@@ -46,7 +46,7 @@ export const UPDATES = [
     slug: "short-sleeve-and-shorts-on-trial",
     trial: true,
     title: { en: "Short sleeves and shorts are on trial", fr: "Manches courtes et shorts à l'essai", ja: "半袖とショーツの試用が始まりました", pt: "Manga curta e shorts em teste", ro: "Mâneca scurtă și pantalonii scurți sunt în testare" },
-    standfirst: { en: "The short-sleeve Kintsugi Fighter rashguard and the shorts have joined the trial. Nothing is for sale yet.", fr: "Le rashguard Kintsugi Fighter à manches courtes et les shorts rejoignent l'essai. Rien n'est encore en vente.", ja: "半袖のKintsugi Fighterラッシュガードとショーツが試用に加わりました。まだ何も販売していません。", pt: "O rashguard Kintsugi Fighter de manga curta e os shorts entraram em teste. Nada está à venda ainda.", ro: "Rashguard-ul Kintsugi Fighter cu mânecă scurtă și pantalonii scurți au intrat în testare. Nimic nu este încă de vânzare." },
+    standfirst: { en: "The short-sleeve Kintsugi Fighter rashguard and the shorts have joined the trial.", fr: "Le rashguard Kintsugi Fighter à manches courtes et les shorts rejoignent l'essai.", ja: "半袖のKintsugi Fighterラッシュガードとショーツが試用に加わりました。", pt: "O rashguard Kintsugi Fighter de manga curta e os shorts entraram em teste.", ro: "Rashguard-ul Kintsugi Fighter cu mânecă scurtă și pantalonii scurți au intrat în testare." },
     image: SHOP + "rashguard-short.jpg",
     imageAlt: { en: "The short-sleeve rashguard on a model, front and back, with the gold seam across the front and the crest on the back", fr: "Le rashguard à manches courtes porté par un modèle, de face et de dos, avec la couture dorée devant et le blason dans le dos", ja: "モデルが着用した半袖ラッシュガードの前面と背面。前には金の継ぎ目、背中にはクレスト", pt: "O rashguard de manga curta em um modelo, frente e costas, com a emenda dourada na frente e o brasão nas costas", ro: "Rashguard-ul cu mânecă scurtă pe un model, față și spate, cu cusătura aurie în față și emblema pe spate" },
     story: {
@@ -81,6 +81,16 @@ export const UPDATES = [
       facesNote: false,
       cta: { en: "See them in the shop", fr: "Les voir dans la boutique", ja: "ショップで見る", pt: "Ver na loja", ro: "Vezi-le în magazin" },
     },
+  },
+  {
+    id: "2026-12-26-tee-price",
+    date: "2026-12-26",
+    kind: "range",
+    image: SHOP + "crest-team-white.jpg",
+    title: { en: "New target price for the Team Crest t-shirt", fr: "Nouveau prix cible pour le t-shirt Team Crest", ja: "Team Crest Tシャツの目標価格を変更", pt: "Novo preço-alvo da camiseta Team Crest", ro: "Nou preț țintă pentru tricoul Team Crest" },
+    items: [
+      { en: "The target price of the Team Crest t-shirt is now 45 – 60 SGD, instead of 56 – 60 SGD. It is a target, not an on-sale price", fr: "Le prix cible du t-shirt Team Crest est désormais de 45 – 60 SGD, au lieu de 56 – 60 SGD. C'est un prix cible, pas un prix de vente", ja: "Team Crest Tシャツの目標価格を、56〜60 SGDから45〜60 SGDに変更しました。目標価格であり、販売価格ではありません", pt: "O preço-alvo da camiseta Team Crest agora é de 45 – 60 SGD, em vez de 56 – 60 SGD. É um preço-alvo, não um preço de venda", ro: "Prețul țintă al tricoului Team Crest este acum 45 – 60 SGD, în loc de 56 – 60 SGD. Este un preț țintă, nu un preț de vânzare" },
+    ],
   },
   {
     id: "2026-12-26-gear-trial",
