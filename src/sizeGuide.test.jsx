@@ -112,10 +112,14 @@ test("numbers are printed the way the reader's language writes them", () => {
   expect(within(screen.getByRole("dialog")).getByText("64,5")).toBeTruthy();
 });
 
+// The rashguard section's switch; the 2-in-1 card has its own.
+const rgToggle = (name) =>
+  within(screen.getByRole("group", { name: T.merch.fitGroup.en })).getByRole("button", { name });
+
 test("the rashguards open on the men's cut, and the toggle swaps in the women's", () => {
   render(<Shop lang="en" />);
-  const men = screen.getByRole("button", { name: "Men" });
-  const women = screen.getByRole("button", { name: "Women" });
+  const men = rgToggle("Men");
+  const women = rgToggle("Women");
   expect(men.getAttribute("aria-pressed")).toBe("true");
   expect(women.getAttribute("aria-pressed")).toBe("false");
   expect(screen.queryByRole("button", { name: /Kintsugi Fighter — Long sleeve · Women$/ })).toBeNull();
@@ -126,13 +130,13 @@ test("the rashguards open on the men's cut, and the toggle swaps in the women's"
   expect(women.getAttribute("aria-pressed")).toBe("true");
   expect(screen.queryByRole("button", { name: /Kintsugi Fighter — Long sleeve · Men$/ })).toBeNull();
   expect(screen.queryAllByText(/available for sampling/).length).toBe(0);
-  expect(screen.getByText(/no women's cut is out for testing yet/)).toBeTruthy();
+  expect(screen.getByText(/women's long sleeve is not out for testing yet/)).toBeTruthy();
   expect(screen.getAllByRole("img", { name: /Kintsugi Fighter — (Long|Short) sleeve, Women/ }).length).toBe(2);
 });
 
 test("the women's cuts open the women's chart, which both sleeve lengths share", () => {
   render(<Shop lang="en" />);
-  fireEvent.click(screen.getByRole("button", { name: "Women" }));
+  fireEvent.click(rgToggle("Women"));
   ["Long sleeve", "Short sleeve"].forEach((cut) => {
     fireEvent.click(screen.getByRole("button", { name: `Size guide — Kintsugi Fighter — ${cut} · Women` }));
     const dialog = screen.getByRole("dialog");
@@ -196,4 +200,16 @@ test("the men's compression chart gives body-waist ranges from XS to XL and says
   fireEvent.click(within(dialog).getByRole("button", { name: "Women" }));
   expect(within(dialog).queryByText("New sizing updated")).toBeNull();
   expect(within(dialog).getByText(/under review with the supplier/)).toBeTruthy();
+});
+
+test("the 2-in-1 card swaps between the men's and women's pictures, and its size guide follows", () => {
+  render(<Shop lang="en" />);
+  const group = screen.getByRole("group", { name: `${T.merch.fitGroup.en} — Kintsugi NoGi Shorts` });
+  const picture = () => screen.getByRole("img", { name: /^Kintsugi NoGi Shorts,/ });
+  expect(picture().getAttribute("src")).toMatch(/shorts-2in1\.jpg$/);
+  fireEvent.click(within(group).getByRole("button", { name: "Women" }));
+  expect(picture().getAttribute("src")).toMatch(/shorts-2in1-women\.jpg$/);
+  fireEvent.click(screen.getByRole("button", { name: "Size guide — Kintsugi NoGi Shorts" }));
+  const dialog = screen.getByRole("dialog");
+  expect(within(dialog).getByRole("button", { name: "Women" }).getAttribute("aria-pressed")).toBe("true");
 });

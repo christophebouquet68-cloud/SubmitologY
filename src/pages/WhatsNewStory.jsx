@@ -35,7 +35,7 @@ export default function WhatsNewStory({ lang, slug, navigate }) {
       <h1 className="page-title story-title">{t(u.title, lang)}</h1>
       <p className="story-standfirst">{t(u.standfirst, lang)}</p>
 
-      <img className="story-hero" src={s.hero.src} alt={t(s.hero.alt, lang)}
+      <img className={s.hero.shape ? `story-hero story-hero--${s.hero.shape}` : "story-hero"} src={s.hero.src} alt={t(s.hero.alt, lang)}
            width={s.hero.w} height={s.hero.h} decoding="async" />
 
       <div className="story-cols">
@@ -65,25 +65,25 @@ export default function WhatsNewStory({ lang, slug, navigate }) {
           it — and says that what it ends on is not for sale. */}
       {s.video && (
         <section className="story-video" aria-labelledby="story-video-title">
-          <h2 className="section-title" id="story-video-title">{t(T.whatsNew.videoTitle, lang)}</h2>
+          <h2 className="section-title" id="story-video-title">{t(s.video.title || T.whatsNew.videoTitle, lang)}</h2>
           <div className="story-video__row">
             <video className="story-video__player" controls playsInline preload="metadata"
                    poster={s.video.poster} width={s.video.w} height={s.video.h}
-                   aria-label={t(T.whatsNew.videoLabel, lang)}>
+                   aria-label={t(s.video.label || T.whatsNew.videoLabel, lang)}>
               <source src={s.video.src} type="video/mp4" />
               {t(T.whatsNew.videoFallback, lang)}{" "}
               <a href={s.video.src} download>{t(T.whatsNew.videoDownload, lang)}</a>
             </video>
             <div className="story-video__text">
-              <p>{t(T.whatsNew.videoLead, lang)}</p>
-              <p className="page-sub--note">{t(T.whatsNew.videoSound, lang)} {t(T.whatsNew.videoFaces, lang)}</p>
+              <p>{t(s.video.lead || T.whatsNew.videoLead, lang)}</p>
+              <p className="page-sub--note">{t(T.whatsNew.videoSound, lang)} {!s.video.lead && t(T.whatsNew.videoFaces, lang)}</p>
             </div>
           </div>
         </section>
       )}
 
-      <h2 className="section-title">{t(T.whatsNew.galleryTitle, lang)}</h2>
-      <div className="story-gallery">
+      <h2 className="section-title">{t(s.galleryTitle || T.whatsNew.galleryTitle, lang)}</h2>
+      <div className={s.galleryShape ? `story-gallery story-gallery--${s.galleryShape}` : "story-gallery"}>
         {s.gallery.map((g) => (
           <img key={g.src}
                className={"story-gallery__img" + (g.shape ? ` story-gallery__img--${g.shape}` : "")}
@@ -91,11 +91,11 @@ export default function WhatsNewStory({ lang, slug, navigate }) {
                loading="lazy" decoding="async" />
         ))}
       </div>
-      <p className="page-sub--note story-note">{t(T.whatsNew.facesNote, lang)}</p>
+      {s.facesNote !== false && <p className="page-sub--note story-note">{t(T.whatsNew.facesNote, lang)}</p>}
 
       <div className="story-ctas">
         <a className="btn btn--onphoto" href={"#" + ROUTES.shop} onClick={go(ROUTES.shop)}>
-          {t(T.whatsNew.seeRashguard, lang)} →
+          {t(s.cta || T.whatsNew.seeRashguard, lang)} →
         </a>
       </div>
     </article>

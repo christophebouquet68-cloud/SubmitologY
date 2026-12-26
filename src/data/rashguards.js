@@ -65,9 +65,10 @@ export const RASHGUARDS = [
     cutKey: "cutSs",
     sizeGuide: "rashguard",
     sizeDiagram: "short-sleeve",
-    // Set 2026-10-17: the short sleeve is pre-ordered for early sampling (men's and women's), not
-    // yet in testers' hands. Shop.jsx prints T.merch.preorderSamplingNote while true.
-    preorderSampling: true,
+    // 2026-12-26: the men's short sleeve is in trial (the women's too). Shop.jsx prints T.merch.teeTrialNote while `trial` is set.
+    trial: true,
+    // The picture is 16:9, showing the garment on a model.
+    photo: true,
     price: "55 – 75",
     blurb: SHORT_BLURB,
   },
@@ -89,8 +90,9 @@ export const RASHGUARDS = [
     cutKey: "cutSs",
     sizeGuide: "rashguard-women",
     sizeDiagram: "short-sleeve",
-    // Set 2026-10-17: pre-ordered for early sampling, like the men's short sleeve.
-    preorderSampling: true,
+    // 2026-12-26: in trial, like the men's short sleeve. No picture of the
+    // women's samples yet, so the card keeps its earlier image.
+    trial: true,
     price: "55 – 75",
     blurb: SHORT_BLURB,
   },

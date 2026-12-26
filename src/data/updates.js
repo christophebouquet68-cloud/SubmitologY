@@ -40,6 +40,60 @@ export function formatDate(iso, lang, dateStyle = "medium") {
 
 export const UPDATES = [
   {
+    id: "2026-12-26-short-sleeve-trial",
+    date: "2026-12-26",
+    kind: "mat",
+    slug: "short-sleeve-and-shorts-on-trial",
+    trial: true,
+    title: { en: "Short sleeves and shorts are on trial", fr: "Manches courtes et shorts à l'essai", ja: "半袖とショーツの試用が始まりました", pt: "Manga curta e shorts em teste", ro: "Mâneca scurtă și pantalonii scurți sunt în testare" },
+    standfirst: { en: "The short-sleeve Kintsugi Fighter rashguard and the shorts have joined the trial. Nothing is for sale yet.", fr: "Le rashguard Kintsugi Fighter à manches courtes et les shorts rejoignent l'essai. Rien n'est encore en vente.", ja: "半袖のKintsugi Fighterラッシュガードとショーツが試用に加わりました。まだ何も販売していません。", pt: "O rashguard Kintsugi Fighter de manga curta e os shorts entraram em teste. Nada está à venda ainda.", ro: "Rashguard-ul Kintsugi Fighter cu mânecă scurtă și pantalonii scurți au intrat în testare. Nimic nu este încă de vânzare." },
+    image: SHOP + "rashguard-short.jpg",
+    imageAlt: { en: "The short-sleeve rashguard on a model, front and back, with the gold seam across the front and the crest on the back", fr: "Le rashguard à manches courtes porté par un modèle, de face et de dos, avec la couture dorée devant et le blason dans le dos", ja: "モデルが着用した半袖ラッシュガードの前面と背面。前には金の継ぎ目、背中にはクレスト", pt: "O rashguard de manga curta em um modelo, frente e costas, com a emenda dourada na frente e o brasão nas costas", ro: "Rashguard-ul cu mânecă scurtă pe un model, față și spate, cu cusătura aurie în față și emblema pe spate" },
+    story: {
+      hero: { src: SHOP + "rashguard-short.jpg", w: 1344, h: 756, shape: "photo", alt: { en: "The short-sleeve rashguard on a model, front and back, with the gold seam across the front and the crest on the back", fr: "Le rashguard à manches courtes porté par un modèle, de face et de dos, avec la couture dorée devant et le blason dans le dos", ja: "モデルが着用した半袖ラッシュガードの前面と背面。前には金の継ぎ目、背中にはクレスト", pt: "O rashguard de manga curta em um modelo, frente e costas, com a emenda dourada na frente e o brasão nas costas", ro: "Rashguard-ul cu mânecă scurtă pe un model, față și spate, cu cusătura aurie în față și emblema pe spate" } },
+      // The owner's own Reel, published unaltered at his request (he is the
+      // only person in it). Portrait, 1080 × 1920, 30 s; never autoplays.
+      video: {
+        src: NEWS + "short-sleeve-trial-reel.mp4", poster: NEWS + "short-sleeve-trial-poster.jpg", w: 1080, h: 1920,
+        title: { en: "The new trial in 30 seconds", fr: "Le nouvel essai en 30 secondes", ja: "30秒でわかる新しい試用", pt: "O novo teste em 30 segundos", ro: "Noua testare în 30 de secunde" },
+        label: { en: "Video of the short-sleeve rashguard and compression shorts on trial, 30 seconds, with music", fr: "Vidéo du rashguard à manches courtes et du short de compression à l'essai, 30 secondes, avec musique", ja: "試用中の半袖ラッシュガードとコンプレッションショーツの動画（30秒・音楽付き）", pt: "Vídeo do rashguard de manga curta e do short de compressão em teste, 30 segundos, com música", ro: "Videoclip cu rashguard-ul cu mânecă scurtă și pantalonii de compresie în testare, 30 de secunde, cu muzică" },
+        lead: { en: "A short video of the short-sleeve rashguard and the compression shorts being worn, with music. Nothing in it is for sale.", fr: "Une courte vidéo du rashguard à manches courtes et du short de compression portés, avec de la musique. Rien n'y est en vente.", ja: "半袖ラッシュガードとコンプレッションショーツの着用の様子を収めた、音楽付きの短い動画です。動画内の商品はまだ販売していません。", pt: "Um vídeo curto do rashguard de manga curta e do short de compressão sendo usados, com música. Nada nele está à venda.", ro: "Un scurt videoclip cu rashguard-ul cu mânecă scurtă și pantalonii de compresie purtate, cu muzică. Nimic din el nu este de vânzare." },
+      },
+      body: [
+        { en: "The first samples of the short-sleeve Kintsugi Fighter rashguard (men's and women's), the 2-in-1 NoGi shorts (men's and women's) and the men's compression shorts are now in their trial phase.", fr: "Les premiers échantillons du rashguard Kintsugi Fighter à manches courtes (homme et femme), du short NoGi 2-en-1 (homme et femme) et du short de compression homme sont désormais en phase d'essai.", ja: "半袖のKintsugi Fighterラッシュガード（メンズ・レディース）、2-in-1のNoGiショーツ（メンズ・レディース）、メンズのコンプレッションショーツの最初のサンプルが、試用フェーズに入りました。", pt: "As primeiras amostras do rashguard Kintsugi Fighter de manga curta (masculino e feminino), do short NoGi 2 em 1 (masculino e feminino) e do short de compressão masculino estão agora em fase de testes.", ro: "Primele mostre ale rashguard-ului Kintsugi Fighter cu mânecă scurtă (bărbați și femei), ale pantalonilor scurți NoGi 2-în-1 (bărbați și femei) și ale pantalonilor de compresie pentru bărbați sunt acum în faza de testare." },
+        { en: "They follow the long-sleeve rashguard, whose trial came first. There are no photographs of the women's short-sleeve rashguard yet.", fr: "Ils suivent le rashguard à manches longues, dont l'essai a commencé en premier. Il n'y a pas encore de photographies du rashguard femme à manches courtes.", ja: "先に試用を始めた長袖ラッシュガードに続くものです。レディース半袖ラッシュガードの写真はまだありません。", pt: "Vêm depois do rashguard de manga longa, o primeiro a ser testado. Ainda não há fotografias do rashguard feminino de manga curta.", ro: "Urmează rashguard-ului cu mânecă lungă, primul intrat în testare. Încă nu există fotografii cu rashguard-ul pentru femei cu mânecă scurtă." },
+      ],
+      glance: [
+        { label: T.whatsNew.glanceGarment, value: { en: "Short-sleeve rashguard, 2-in-1 shorts, compression shorts", fr: "Rashguard à manches courtes, short 2-en-1, short de compression", ja: "半袖ラッシュガード、2-in-1ショーツ、コンプレッションショーツ", pt: "Rashguard de manga curta, short 2 em 1, short de compressão", ro: "Rashguard cu mânecă scurtă, pantaloni scurți 2-în-1, pantaloni de compresie" } },
+        { label: T.whatsNew.glanceStatus,  value: T.whatsNew.glanceStatusVal },
+        { label: T.whatsNew.glanceForSale, value: T.whatsNew.glanceForSaleVal },
+        { label: T.whatsNew.glanceDrop,    value: T.merch.availVal },
+      ],
+      galleryTitle: { en: "The shorts", fr: "Les shorts", ja: "ショーツ", pt: "Os shorts", ro: "Pantalonii scurți" },
+      galleryShape: "pairs",
+      gallery: [
+        { src: SHOP + "shorts-compression.jpg", w: 1600, h: 800, shape: "wide", alt: { en: "The men's compression shorts, front and back", fr: "Le short de compression homme, de face et de dos", ja: "メンズのコンプレッションショーツ（前面・背面）", pt: "O short de compressão masculino, frente e costas", ro: "Pantalonii de compresie pentru bărbați, față și spate" } },
+        { src: SHOP + "shorts-2in1.jpg", w: 1600, h: 800, alt: { en: "The men's 2-in-1 shorts, front and back", fr: "Le short 2-en-1 homme, de face et de dos", ja: "メンズの2-in-1ショーツ（前面・背面）", pt: "O short 2 em 1 masculino, frente e costas", ro: "Pantalonii scurți 2-în-1 pentru bărbați, față și spate" } },
+        { src: SHOP + "shorts-2in1-women.jpg", w: 1536, h: 768, alt: { en: "The women's 2-in-1 shorts, front and back", fr: "Le short 2-en-1 femme, de face et de dos", ja: "レディースの2-in-1ショーツ（前面・背面）", pt: "O short 2 em 1 feminino, frente e costas", ro: "Pantalonii scurți 2-în-1 pentru femei, față și spate" } },
+      ],
+      // Heads are out of frame in the shop pictures, so no blurring note.
+      facesNote: false,
+      cta: { en: "See them in the shop", fr: "Les voir dans la boutique", ja: "ショップで見る", pt: "Ver na loja", ro: "Vezi-le în magazin" },
+    },
+  },
+  {
+    id: "2026-12-26-gear-trial",
+    date: "2026-12-26",
+    kind: "range",
+    image: SHOP + "rashguard-short.jpg",
+    title: { en: "In trial now: short-sleeve rashguards and shorts", fr: "En essai : rashguards à manches courtes et shorts", ja: "試用中：半袖ラッシュガードとショーツ", pt: "Em teste: rashguards de manga curta e shorts", ro: "În testare: rashguard-uri cu mânecă scurtă și pantaloni scurți" },
+    items: [
+      { en: "The short-sleeve rashguard (men's and women's), the 2-in-1 shorts (men's and women's) and the men's compression shorts are now in their trial phase. They are being tried as first samples and are not for sale", fr: "Le rashguard à manches courtes (homme et femme), le short 2-en-1 (homme et femme) et le short de compression homme sont désormais en phase d'essai. Ce sont les premiers échantillons à l'essai, et ils ne sont pas en vente", ja: "半袖ラッシュガード（メンズ・レディース）、2-in-1ショーツ（メンズ・レディース）、メンズのコンプレッションショーツが試用フェーズに入りました。最初のサンプルを試している段階で、販売はしていません", pt: "O rashguard de manga curta (masculino e feminino), o short 2 em 1 (masculino e feminino) e o short de compressão masculino estão agora em fase de testes. São as primeiras amostras sendo testadas e não estão à venda", ro: "Rashguard-ul cu mânecă scurtă (bărbați și femei), pantalonii scurți 2-în-1 (bărbați și femei) și pantalonii de compresie pentru bărbați sunt acum în faza de testare. Sunt primele mostre testate și nu sunt de vânzare" },
+      { en: "The shop has new photographs, front and back, of the men's short-sleeve rashguard, the 2-in-1 shorts and the men's compression shorts. There is no new photograph of the women's short-sleeve rashguard yet", fr: "La boutique présente de nouvelles photographies, de face et de dos, du rashguard homme à manches courtes, du short 2-en-1 et du short de compression homme. Il n'y a pas encore de nouvelle photographie du rashguard femme à manches courtes", ja: "ショップに、メンズ半袖ラッシュガード、2-in-1ショーツ、メンズのコンプレッションショーツの新しい写真（前面・背面）を掲載しました。レディース半袖ラッシュガードの新しい写真はまだありません", pt: "A loja tem novas fotografias, frente e costas, do rashguard masculino de manga curta, do short 2 em 1 e do short de compressão masculino. Ainda não há nova fotografia do rashguard feminino de manga curta", ro: "Magazinul are fotografii noi, față și spate, cu rashguard-ul pentru bărbați cu mânecă scurtă, pantalonii scurți 2-în-1 și pantalonii de compresie pentru bărbați. Încă nu există o fotografie nouă a rashguard-ului pentru femei cu mânecă scurtă" },
+      { en: "The 2-in-1 shorts now have a Men / Women switch on their card to show each picture", fr: "La fiche du short 2-en-1 comporte désormais un sélecteur Hommes / Femmes pour afficher chaque image", ja: "2-in-1ショーツのカードに、画像を切り替えるメンズ／レディースのボタンを追加しました", pt: "O cartão do short 2 em 1 tem agora um seletor Masculino / Feminino para mostrar cada imagem", ro: "Cardul pantalonilor 2-în-1 are acum un comutator Bărbați / Femei pentru fiecare imagine" },
+    ],
+  },
+  {
     id: "2026-12-19-tee-samples",
     date: "2026-12-19",
     kind: "range",

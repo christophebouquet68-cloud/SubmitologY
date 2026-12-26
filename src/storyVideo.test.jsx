@@ -57,3 +57,21 @@ test("every new string and the What's New entry are written in all five language
     entry.items.forEach((it) => expect(it[l].length).toBeGreaterThan(3));
   });
 });
+
+test("the newest story leads What's New, with its own video and no blurred-faces note", () => {
+  const lead = UPDATES.find((u) => u.story);
+  expect(lead.slug).toBe("short-sleeve-and-shorts-on-trial");
+  expect(UPDATES[0]).toBe(lead);
+  const dir = path.join(__dirname, "..", "public", "whats-new");
+  expect(fs.existsSync(path.join(dir, "short-sleeve-trial-reel.mp4"))).toBe(true);
+  expect(fs.existsSync(path.join(dir, "short-sleeve-trial-poster.jpg"))).toBe(true);
+  LANGS.forEach((lang) => {
+    const { container, unmount } = render(<WhatsNewStory lang={lang} slug={lead.slug} navigate={noop} />);
+    const v = container.querySelector("video");
+    expect(v.hasAttribute("autoplay")).toBe(false);
+    expect(container.querySelector(".story-video").textContent).toContain(lead.story.video.lead[lang]);
+    expect(container.textContent).not.toContain(T.whatsNew.facesNote[lang]);
+    expect(container.textContent).not.toContain(T.whatsNew.videoFaces[lang]);
+    unmount();
+  });
+});

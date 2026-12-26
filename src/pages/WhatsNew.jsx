@@ -73,9 +73,11 @@ export default function WhatsNew({ lang, navigate }) {
               {u.story.gallery.slice(1, 4).map((g) => (
                 <img key={g.src} src={g.src} alt="" width="88" height="66" loading="lazy" decoding="async" />
               ))}
-              <span className="tee__caption">
-                {t(T.whatsNew.morePhotos, lang).replace("{n}", u.story.gallery.length - 3)}
-              </span>
+              {u.story.gallery.length > 3 && (
+                <span className="tee__caption">
+                  {t(T.whatsNew.morePhotos, lang).replace("{n}", u.story.gallery.length - 3)}
+                </span>
+              )}
             </div>
             <a className="btn btn--onphoto news-lead__cta" href={"#" + storyPath(u)} onClick={go(storyPath(u))}>
               {t(T.whatsNew.readUpdate, lang)} →

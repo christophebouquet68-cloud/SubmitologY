@@ -106,6 +106,10 @@ export default function Shop({ lang }) {
      was, and the size guide a card opens is always the one for its fit. */
   const [rgFit, setRgFit] = useState("men");
 
+  /* The 2-in-1 is one product with a picture per fit, so its switch sits on
+     the card itself rather than over the whole section. */
+  const [shortsFit, setShortsFit] = useState("men");
+
   return (
     <div>
       <div className="page-header">
@@ -151,13 +155,13 @@ export default function Shop({ lang }) {
         <div className="tee-grid">
           {RASHGUARDS.filter((rg) => rg.fit === rgFit).map((rg) => (
             <article className="card tee" key={rg.id}>
-              <div className="tee__media">
+              <div className={rg.photo ? "tee__media tee__media--photo" : "tee__media"}>
                 <img
                   className="tee__img"
                   src={rashguardImage(rg.id)}
                   alt={`${RASHGUARD_DESIGN} — ${t(T.merch[rg.cutKey], lang)}, ${t(T.merch[rg.fit === "men" ? "fitMen" : "fitWomen"], lang)} · ${t(T.merch.frontBack, lang)}`}
-                  width="1200"
-                  height="857"
+                  width={rg.photo ? "1344" : "1200"}
+                  height={rg.photo ? "756" : "857"}
                   loading="lazy"
                   decoding="async"
                 />
@@ -173,10 +177,10 @@ export default function Shop({ lang }) {
                     badge: the badge is the drop date, and this is a second,
                     separate fact — the garment exists, and still can't be
                     bought. */}
-                {(rg.sampling || rg.samplingMenOnly || rg.preorderSampling) && (
+                {(rg.trial || rg.sampling || rg.samplingMenOnly || rg.preorderSampling) && (
                   <p className="tee__note">
                     <span className="dot" aria-hidden="true" />
-                    {t(rg.sampling ? T.merch.rgSamplingNote : rg.preorderSampling ? T.merch.preorderSamplingNote : T.merch.rgSamplingMenOnly, lang)}
+                    {t(rg.trial ? T.merch.teeTrialNote : rg.sampling ? T.merch.rgSamplingNote : rg.preorderSampling ? T.merch.preorderSamplingNote : T.merch.rgSamplingMenOnly, lang)}
                   </p>
                 )}
                 <div className="tee__meta">
@@ -290,15 +294,18 @@ export default function Shop({ lang }) {
         <h2 id="shorts-heading" className="section-title">{t(T.merch.shortsSection, lang)}</h2>
 
         <div className="tee-grid">
-          {SHORTS.map((s) => (
+          {SHORTS.map((s) => {
+            const women = Boolean(s.imageWomen) && shortsFit === "women";
+            const fitName = s.imageWomen ? `, ${t(T.merch[women ? "fitWomen" : "fitMen"], lang)}` : "";
+            return (
             <article className="card tee" key={s.id}>
               <div className="tee__media tee__media--shorts">
                 <img
                   className="tee__img"
-                  src={shortsImage(s.id)}
-                  alt={`${s.name} · ${t(T.merch.frontBack, lang)}`}
-                  width="1402"
-                  height="609"
+                  src={shortsImage(women ? s.imageWomen : s.id)}
+                  alt={`${s.name}${fitName} · ${t(T.merch.frontBack, lang)}`}
+                  width={women ? "1536" : "1600"}
+                  height={women ? "768" : "800"}
                   loading="lazy"
                   decoding="async"
                 />
@@ -307,11 +314,21 @@ export default function Shop({ lang }) {
 
               <div className="tee__body">
                 <h3 className="tee__name">{s.name}</h3>
+                {s.imageWomen && (
+                  <div className="pill-row fit-toggle" role="group" aria-label={`${t(T.merch.fitGroup, lang)} — ${s.name}`}>
+                    {["men", "women"].map((f) => (
+                      <button key={f} type="button" className="pill"
+                              aria-pressed={shortsFit === f} onClick={() => setShortsFit(f)}>
+                        {t(T.merch[f === "men" ? "fitMen" : "fitWomen"], lang)}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <p className="tee__blurb">{t(s.blurb, lang)}</p>
-                {(s.preorderSampling || s.sizeGuideReview) && (
+                {(s.trial || s.sizeGuideReview) && (
                   <p className="tee__note">
                     <span className="dot" aria-hidden="true" />
-                    {t(s.preorderSampling ? T.merch.preorderSamplingNote : T.merch.compressionGuideCard, lang)}
+                    {t(s.sizeGuideReview ? T.merch.compressionTrialCard : T.merch.teeTrialNote, lang)}
                   </p>
                 )}
                 <div className="tee__meta">
@@ -320,7 +337,7 @@ export default function Shop({ lang }) {
                     <SizeGuideButton
                       lang={lang}
                       name={s.name}
-                      onOpen={() => setSizeGuide({ guide: s.sizeGuide, guideWomen: s.sizeGuideWomen, review: s.sizeGuideReview, updated: s.sizeGuideUpdated, title: s.name })}
+                      onOpen={() => setSizeGuide({ guide: s.sizeGuide, guideWomen: s.sizeGuideWomen, review: s.sizeGuideReview, updated: s.sizeGuideUpdated, title: s.name, initialFit: women ? "women" : "men" })}
                     />
                   )}
                 </div>
@@ -331,7 +348,8 @@ export default function Shop({ lang }) {
                 </div>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
 
         {/* ── Spec strip ───────────────────────────────────────────────── */}
@@ -637,6 +655,7 @@ export default function Shop({ lang }) {
           guideWomen={sizeGuide.guideWomen}
           review={sizeGuide.review}
           updated={sizeGuide.updated}
+          initialFit={sizeGuide.initialFit}
           diagram={sizeGuide.diagram}
           title={sizeGuide.title}
           onClose={closeSizeGuide}

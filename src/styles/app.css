@@ -1015,10 +1015,9 @@ a { color: var(--accent-soft); }
    this modifier keeps the whole garment in frame instead. */
 .tee__media--gi { aspect-ratio: 1402 / 710; }
 
-/* The shorts renders are front/back only, like the rashguards, but shot
-   tighter — no room reserved above the waistband — so they come out wider
-   than 7:5. Same fix as the gi: match the source ratio instead of cropping. */
-.tee__media--shorts { aspect-ratio: 1402 / 609; }
+/* The shorts pictures are front and back side by side at 2:1. Same fix as
+   the gi: match the source ratio instead of cropping. */
+.tee__media--shorts { aspect-ratio: 2 / 1; }
 
 /* The belt is one photograph of all five ranks side by side, close to 7:5
    already (1536/1024 ≈ 1.5) but not exact — this modifier avoids the small
@@ -2875,6 +2874,11 @@ a { color: var(--accent-soft); }
 .story-gallery__img--wide { grid-column: span 2; object-position: 40% 30%; }
 .story-gallery__img--tall { grid-row: span 2; object-position: 60% 30%; }
 .story-note { margin: 0 0 2rem; }
+/* A story told with the shop's front-and-back pictures: keep their shape
+   rather than cropping them into the training-photo grid. */
+.story-hero--photo { aspect-ratio: 16 / 9; max-width: 60rem; margin-inline: auto; }
+.story-gallery--pairs { display: flex; flex-direction: column; align-items: center; }
+.story-gallery--pairs .story-gallery__img { width: 100%; max-width: 60rem; height: auto; aspect-ratio: 2 / 1; object-position: center; }
 .story-ctas {
   display: flex; gap: 0.625rem; flex-wrap: wrap;
   padding-top: 2rem; border-top: 1px solid var(--gold-edge);

@@ -21,9 +21,11 @@ export const SHORTS = [
     // dialog shows a Men / Women switch when this is set.
     sizeGuideWomen: "shorts-2in1-women",
     name: "Kintsugi NoGi Shorts",
-    // Set 2026-10-17: pre-ordered for early sampling, not for sale. Shop.jsx
-    // prints T.merch.preorderSamplingNote on the card while this is true.
-    preorderSampling: true,
+    // 2026-12-26: first samples in trial, men's and women's. Shop.jsx prints
+    // T.merch.teeTrialNote on the card while this is true.
+    trial: true,
+    // A second picture for the women's cut: the card gets a Men / Women switch.
+    imageWomen: "shorts-2in1-women",
     price: "65 – 85",
     blurb: {
       en: "A 2-in-1 build: stretch ripstop shorts with a compression liner sewn in, so there's nothing separate to put on underneath. The kintsugi seam runs from waist to hem in gold; 金継ぎ sits on the back hem.",
@@ -44,6 +46,8 @@ export const SHORTS = [
     // the women's side). The card says both. Drop each flag when it is settled.
     sizeGuideUpdated: true,
     sizeGuideReview: true,
+    // 2026-12-26: the men's first samples are in trial.
+    trial: true,
     price: "60 – 75",
     blurb: {
       en: "The compression layer on its own, for anyone who already has an outer short or trains no-gi in spats alone. Same poly-spandex build, same gold seam, same 金継ぎ at the back hem.",
