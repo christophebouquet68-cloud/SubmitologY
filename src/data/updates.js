@@ -40,6 +40,56 @@ export function formatDate(iso, lang, dateStyle = "medium") {
 
 export const UPDATES = [
   {
+    id: "2027-01-01-year-in-review",
+    date: "2027-01-01",
+    kind: "mat",
+    slug: "2026-our-first-year",
+    trial: true,
+    // A look back, not news from the trial: the home page keeps leading with
+    // the newest trial story, which is also what its trial banner links to.
+    lead: false,
+    title: { en: "2026: our first year", fr: "2026 : notre première année", ja: "2026年：最初の一年", pt: "2026: o nosso primeiro ano", ro: "2026: primul nostru an" },
+    standfirst: { en: "A website, a free technique map, the first trial samples and a silver medal in Nagoya. Nothing is for sale yet.", fr: "Un site, une carte de techniques gratuite, les premiers échantillons à l'essai et une médaille d'argent à Nagoya. Rien n'est encore en vente.", ja: "ウェブサイト、無料のテクニックマップ、最初の試用サンプル、そして名古屋での銀メダル。まだ何も販売していません。", pt: "Um site, um mapa de técnicas gratuito, as primeiras amostras em teste e uma medalha de prata em Nagoya. Nada está à venda ainda.", ro: "Un site, o hartă gratuită a tehnicilor, primele mostre în testare și o medalie de argint la Nagoya. Nimic nu este încă de vânzare." },
+    image: NEWS + "trial-team.jpg",
+    imageAlt: { en: "Five people arm in arm after training in the long-sleeve rashguard", fr: "Cinq personnes bras dessus bras dessous après l'entraînement, en rashguard à manches longues", ja: "練習後に肩を組む、長袖ラッシュガードを着た5人", pt: "Cinco pessoas abraçadas depois do treino, com o rashguard de manga longa", ro: "Cinci persoane cu brațele pe după umeri după antrenament, în rashguard cu mânecă lungă" },
+    story: {
+      hero: { src: NEWS + "trial-team.jpg", w: 1800, h: 639, alt: { en: "Five people arm in arm after training in the long-sleeve rashguard", fr: "Cinq personnes bras dessus bras dessous après l'entraînement, en rashguard à manches longues", ja: "練習後に肩を組む、長袖ラッシュガードを着た5人", pt: "Cinco pessoas abraçadas depois do treino, com o rashguard de manga longa", ro: "Cinci persoane cu brațele pe după umeri după antrenament, în rashguard cu mânecă lungă" } },
+      video: {
+        src: NEWS + "recap-2026.mp4", poster: NEWS + "recap-2026-poster.jpg", w: 720, h: 1280,
+        title: { en: "2026 in 43 seconds", fr: "2026 en 43 secondes", ja: "43秒でふり返る2026年", pt: "2026 em 43 segundos", ro: "2026 în 43 de secunde" },
+        label: { en: "Video recap of 2026, 43 seconds, with music", fr: "Vidéo récapitulative de 2026, 43 secondes, avec musique", ja: "2026年の振り返り動画（43秒・音楽付き）", pt: "Vídeo com a retrospectiva de 2026, 43 segundos, com música", ro: "Videoclip retrospectiv 2026, 43 de secunde, cu muzică" },
+        lead: { en: "The year from the first pages of the website to the trial samples and Nagoya. Nothing shown is for sale.", fr: "L'année, des premières pages du site aux échantillons à l'essai et à Nagoya. Rien de ce qui est montré n'est en vente.", ja: "サイトの最初のページから、試用サンプル、名古屋まで。映っているものはどれも販売していません。", pt: "O ano, das primeiras páginas do site às amostras em teste e a Nagoya. Nada do que aparece está à venda.", ro: "Anul, de la primele pagini ale site-ului la mostrele în testare și Nagoya. Nimic din ce apare nu este de vânzare." },
+        sound: { en: "Turn on the music to enjoy the clip.", fr: "Activez le son pour profiter du clip.", ja: "音楽をオンにして、動画をお楽しみください。", pt: "Ligue o som para curtir o clipe.", ro: "Pornește sunetul ca să te bucuri de clip." },
+      },
+      body: [
+        { en: "The website began in May. Over the year it was rebuilt for phones and gained five languages, a map of 60 techniques, What's New and free printables for kids on the mat.", fr: "Le site a vu le jour en mai. Au fil de l'année, il a été repensé pour les téléphones et s'est enrichi de cinq langues, d'une carte de 60 techniques, d'une page d'actualités et de documents gratuits à imprimer pour les enfants.", ja: "サイトづくりは5月に始まりました。この一年でスマートフォン向けに作り直し、5か国語対応、60のテクニックをつなぐマップ、新着情報ページ、子ども向けの無料プリントを加えました。", pt: "O site começou em maio. Ao longo do ano, foi refeito para celulares e ganhou cinco idiomas, um mapa de 60 técnicas, a página de novidades e materiais gratuitos para imprimir para as crianças.", ro: "Site-ul a început în mai. De-a lungul anului a fost refăcut pentru telefoane și a primit cinci limbi, o hartă cu 60 de tehnici, pagina de noutăți și materiale gratuite de tipărit pentru copii." },
+        { en: "The first long-sleeve Kintsugi Fighter samples went on trial at the end of September. In December the first t-shirt samples arrived, and the short-sleeve rashguard and shorts joined the trial.", fr: "Les premiers échantillons du Kintsugi Fighter à manches longues sont partis à l'essai fin septembre. En décembre, les premiers échantillons de t-shirts sont arrivés, et le rashguard à manches courtes et les shorts ont rejoint l'essai.", ja: "9月末に、長袖のKintsugi Fighterの最初のサンプルの試用が始まりました。12月にはTシャツの最初のサンプルが届き、半袖ラッシュガードとショーツも試用に加わりました。", pt: "As primeiras amostras do Kintsugi Fighter de manga longa entraram em teste no fim de setembro. Em dezembro chegaram as primeiras camisetas de amostra, e o rashguard de manga curta e os shorts entraram no teste.", ro: "Primele mostre Kintsugi Fighter cu mânecă lungă au intrat în testare la sfârșitul lui septembrie. În decembrie au sosit primele mostre de tricouri, iar rashguard-ul cu mânecă scurtă și pantalonii scurți au intrat și ei în testare." },
+        { en: "On 4 to 6 December, the person behind SubmitologY competed at the IBJJF International Master Asia 2026 in Nagoya, at brown belt: a semifinal won by paper cutter choke, then a final lost 5–2 on points, for silver.", fr: "Du 4 au 6 décembre, la personne derrière SubmitologY a combattu en ceinture marron à l'IBJJF International Master Asia 2026 à Nagoya : demi-finale gagnée par étranglement « paper cutter », puis finale perdue 5–2 aux points, soit la médaille d'argent.", ja: "12月4日から6日にかけて、SubmitologYの運営者が名古屋で開催されたIBJJF International Master Asia 2026に茶帯で出場しました。準決勝はペーパーカッターチョークで一本勝ち、決勝はポイント2対5で敗れ、銀メダルでした。", pt: "De 4 a 6 de dezembro, a pessoa por trás da SubmitologY competiu na faixa marrom no IBJJF International Master Asia 2026, em Nagoya: venceu a semifinal com um estrangulamento paper cutter e perdeu a final por 5–2 nos pontos, ficando com a prata.", ro: "Între 4 și 6 decembrie, persoana din spatele SubmitologY a concurat la centura maro la IBJJF International Master Asia 2026, în Nagoya: semifinala câștigată prin strangularea „paper cutter”, apoi finala pierdută cu 5–2 la puncte, adică argint." },
+        { en: "Next: the first drop is expected in the first quarter of 2027 and the Kintsugi Gi in the second. The plan to donate 1% of profits to mental health causes starts in 2027; no donation has been made yet.", fr: "À venir : la première collection est prévue au premier trimestre 2027 et le Kintsugi Gi au deuxième. Le projet de reverser 1 % des bénéfices à des causes de santé mentale commence en 2027 ; aucun don n'a encore été fait.", ja: "これから：ファーストドロップは2027年第1四半期、Kintsugi Giは第2四半期を予定しています。利益の1%をメンタルヘルス支援に寄付する計画は2027年からで、寄付はまだ行っていません。", pt: "A seguir: a primeira coleção está prevista para o primeiro trimestre de 2027 e o Kintsugi Gi para o segundo. O plano de doar 1% dos lucros a causas de saúde mental começa em 2027; nenhuma doação foi feita ainda.", ro: "Ce urmează: prima colecție este estimată pentru primul trimestru din 2027, iar Kintsugi Gi pentru al doilea. Planul de a dona 1% din profit pentru cauze de sănătate mintală începe în 2027; nu s-a făcut încă nicio donație." },
+      ],
+      glance: [
+        { label: { en: "Website", fr: "Site", ja: "ウェブサイト", pt: "Site", ro: "Site" }, value: { en: "Started May 2026", fr: "Commencé en mai 2026", ja: "2026年5月に開始", pt: "Iniciado em maio de 2026", ro: "Început în mai 2026" } },
+        { label: { en: "Nagoya", fr: "Nagoya", ja: "名古屋", pt: "Nagoya", ro: "Nagoya" }, value: { en: "Silver, brown belt Master", fr: "Argent, ceinture marron, Master", ja: "銀メダル（茶帯・マスター）", pt: "Prata, faixa marrom Master", ro: "Argint, centura maro, Master" } },
+        { label: T.whatsNew.glanceForSale, value: T.whatsNew.glanceForSaleVal },
+        { label: T.whatsNew.glanceDrop, value: T.merch.availVal },
+      ],
+      cta: { en: "See the shop", fr: "Voir la boutique", ja: "ショップを見る", pt: "Ver a loja", ro: "Vezi magazinul" },
+      galleryTitle: { en: "From the first trial", fr: "Le premier essai", ja: "最初の試用より", pt: "Do primeiro teste", ro: "Din prima testare" },
+      gallery: [
+        { src: NEWS + "trial-backs.jpg", w: 1366, h: 870, shape: "wide",
+          alt: { en: "Two people sitting on the mat between rounds, seen from behind, the crest across the back of each rashguard", fr: "Deux personnes assises sur le tatami entre deux rounds, vues de dos, le blason dans le dos de chaque rashguard", ja: "ラウンドの合間にマットに座る2人の後ろ姿。どちらのラッシュガードにも背中にクレスト", pt: "Duas pessoas sentadas no tatame entre os rolas, vistas de costas, com o brasão nas costas de cada rashguard", ro: "Două persoane așezate pe saltea între runde, văzute din spate, cu emblema pe spatele fiecărui rashguard" } },
+        { src: NEWS + "trial-standing.jpg", w: 900, h: 1349, shape: "tall",
+          alt: { en: "A single-leg takedown drill, the wordmark and gold seam visible on the chest", fr: "Un drill de single-leg, le logotype et la couture dorée visibles sur la poitrine", ja: "シングルレッグの打ち込み。胸のワードマークと金の継ぎ目が見える", pt: "Um drill de single-leg, com o logotipo e a emenda dourada visíveis no peito", ro: "Un exercițiu de single-leg, cu logotipul și cusătura aurie vizibile pe piept" } },
+        { src: NEWS + "trial-roll.jpg", w: 1366, h: 880,
+          alt: { en: "Two people rolling, the crest visible on the back of one rashguard", fr: "Deux personnes en plein combat au sol, le blason visible dans le dos d'un rashguard", ja: "スパーリング中の2人。片方のラッシュガードの背中にクレストが見える", pt: "Duas pessoas rolando, com o brasão visível nas costas de um dos rashguards", ro: "Două persoane la sparring, cu emblema vizibilă pe spatele unui rashguard" } },
+        { src: NEWS + "trial-front.jpg", w: 956, h: 707,
+          alt: { en: "The front of the rashguard on someone sitting cross-legged: wordmark, gold seam, crest on the sleeve", fr: "L'avant du rashguard porté par une personne assise en tailleur : logotype, couture dorée, blason sur la manche", ja: "あぐらで座る人が着たラッシュガードの前面。ワードマーク、金の継ぎ目、袖のクレスト", pt: "A frente do rashguard em alguém sentado de pernas cruzadas: logotipo, emenda dourada, brasão na manga", ro: "Fața rashguard-ului purtat de cineva așezat turcește: logotip, cusătură aurie, emblemă pe mânecă" } },
+        { src: NEWS + "trial-group.jpg", w: 1500, h: 1120,
+          alt: { en: "The group after training, pointing at the gold seam on one rashguard", fr: "Le groupe après l'entraînement, montrant du doigt la couture dorée d'un rashguard", ja: "練習後のグループ。1人のラッシュガードの金の継ぎ目を指さしている", pt: "O grupo depois do treino, apontando para a emenda dourada de um rashguard", ro: "Grupul după antrenament, arătând spre cusătura aurie a unui rashguard" } },
+      ],
+    },
+  },
+  {
     id: "2026-12-26-short-sleeve-trial",
     date: "2026-12-26",
     kind: "mat",

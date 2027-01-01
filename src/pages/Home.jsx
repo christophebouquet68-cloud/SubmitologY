@@ -35,7 +35,7 @@ const GROUP_ORDER = ["train", "shop", "mission", "news", "freebies", "about"];
 // someone on the home page wants to know what is new with the brand, not
 // that a menu moved. Derived from the data, so publishing a story in
 // data/updates.js updates the home page with nothing to edit here.
-const LEAD = UPDATES.find((u) => u.story);
+const LEAD = UPDATES.find((u) => u.story && u.lead !== false);
 const LEAD_PATH = LEAD ? `${ROUTES.whatsNew}/${LEAD.slug}` : ROUTES.whatsNew;
 const RECENT = UPDATES.filter((u) => u !== LEAD && u.kind !== "site").slice(0, 2);
 
